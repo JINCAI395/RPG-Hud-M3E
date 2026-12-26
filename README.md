@@ -5,6 +5,24 @@
 > 本项目是 [Raelzaryn/RPG-Hud](https://github.com/Raelzaryn/RPG-Hud)（原作者 KurodaAkira）的二次开发版本，
 > 基于上游 `MC-Fabric-26.2` 分支。按 **GPL-3.0** 许可发布，详见 [LICENSE](LICENSE)。
 
+## 下载
+
+**[⬇ 前往 Releases 下载最新版本](https://github.com/JINCAI395/RPG-Hud-M3E/releases/latest)**
+
+| 文件 | 说明 |
+|---|---|
+| [`26.2.Fabric.RPG-HUD.by.Jasenon-3.13.jar`](https://github.com/JINCAI395/RPG-Hud-M3E/releases/download/v3.13/26.2.Fabric.RPG-HUD.by.Jasenon-3.13.jar) | 模组本体，装这个 |
+| [`26.2.Fabric.RPG-HUD.by.Jasenon-3.13-sources.jar`](https://github.com/JINCAI395/RPG-Hud-M3E/releases/download/v3.13/26.2.Fabric.RPG-HUD.by.Jasenon-3.13-sources.jar) | 源码包，IDE 调试用，一般不需要 |
+
+### 安装步骤
+
+1. 装 [Fabric Loader](https://fabricmc.net/) 0.19.3+
+2. 装 [Fabric API](https://modrinth.com/mod/fabric-api) 0.152.2+26.2
+3. 把 jar 丢进 `.minecraft/mods/`
+4. 需要 Java 25+
+
+纯客户端模组，服务端不用装。ModMenu 可选，装了能在游戏内改配置。
+
 ## 与上游的区别
 
 上游提供 7 套 HUD 样式（Vanilla / Simplified / Default / Extended / Full Texture / Hotbar / Modern）。
