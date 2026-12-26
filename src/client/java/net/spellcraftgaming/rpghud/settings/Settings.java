@@ -130,7 +130,7 @@ public class Settings {
 	}
 
 	public void init() {
-		addSetting(hud_type, new SettingHudType(hud_type, "vanilla"));
+		addSetting(hud_type, new SettingHudType(hud_type, "m3e"));
 		addSetting(enable_button_tooltip, new SettingBoolean(enable_button_tooltip, true));
 		addSetting(enable_config_button, new SettingBoolean(enable_config_button, false));
 

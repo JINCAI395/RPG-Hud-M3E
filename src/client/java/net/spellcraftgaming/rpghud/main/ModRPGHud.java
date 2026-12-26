@@ -9,7 +9,6 @@ import net.spellcraftgaming.rpghud.settings.Settings;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Objects;
 
 @Environment(value = EnvType.CLIENT)
 public class ModRPGHud implements ClientModInitializer {
@@ -17,6 +16,8 @@ public class ModRPGHud implements ClientModInitializer {
 	public static boolean[] renderDetailsAgain = {false, false, false};
 	public static int screenOffset = 0;
 	public final String MODID = "rpg-hud";
+	/** 唯一可用的 HUD 样式的 key */
+	public static final String HUD_KEY_M3E = "m3e";
 	public Settings settings;
 	public RPGHudCompatibility compatibility;
 
@@ -31,16 +32,10 @@ public class ModRPGHud implements ClientModInitializer {
 
 		this.compatibility = new RPGHudCompatibility();
 
-		this.registerHud(new HudVanilla(Minecraft.getInstance(), "vanilla", "Vanilla"));
-		this.registerHud(new HudSimple(Minecraft.getInstance(), "simple", "Simplified"));
-		this.registerHud(new HudDefault(Minecraft.getInstance(), "default", "Default"));
-		this.registerHud(new HudExtendedWidget(Minecraft.getInstance(), "extended", "Extended Widget"));
-		this.registerHud(new HudFullTexture(Minecraft.getInstance(), "texture", "Full Texture"));
-		this.registerHud(new HudHotbarWidget(Minecraft.getInstance(), "hotbar", "Hotbar Widget"));
-		this.registerHud(new HudModern(Minecraft.getInstance(), "modern", "Modern Style"));
+		this.registerHud(new HudM3E(Minecraft.getInstance(), HUD_KEY_M3E, "M3E Purple"));
 
 		if(!isHudKeyValid(this.settings.getStringValue(Settings.hud_type))) {
-			this.settings.setSetting(Settings.hud_type, "vanilla");
+			this.settings.setSetting(Settings.hud_type, HUD_KEY_M3E);
 		}
 		new RenderOverlay();
 
@@ -61,17 +56,6 @@ public class ModRPGHud implements ClientModInitializer {
 	 */
 	public Hud getActiveHud() {
 		return this.huds.get(this.settings.getStringValue(Settings.hud_type));
-	}
-
-	/**
-	 * Returns the vanilla HUD
-	 */
-	public Hud getVanillaHud() {
-		return this.huds.get("vanilla");
-	}
-
-	public boolean isVanillaHud() {
-		return Objects.equals(this.settings.getStringValue(Settings.hud_type), "vanilla");
 	}
 
 	/**
